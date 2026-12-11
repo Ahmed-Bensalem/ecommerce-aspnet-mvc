@@ -1,0 +1,26 @@
+@model Category
+@{
+    var isNew = Model.Id == 0;
+    ViewData["Title"] = isNew ? "Nouvelle catégorie" : Model.Name;
+}
+
+<a class="small" asp-action="Index">← Catégories</a>
+<h1 class="h4 my-3">@(isNew ? "Nouvelle catégorie" : "Modifier la catégorie")</h1>
+
+<form asp-action="@(isNew ? "Create" : "Edit")" method="post" class="panel" style="max-width: 560px">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+    <div class="mb-4">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    </div>
+    <button class="btn btn-primary">Enregistrer</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,21 @@
+@model Order
+@{
+    ViewData["Title"] = Model.OrderNumber;
+}
+
+<a class="small" asp-action="Index">← Mon profil</a>
+<div class="d-flex flex-wrap align-items-center gap-3 my-3">
+    <h1 class="h4 mb-0 font-monospace">@Model.OrderNumber</h1>
+    <partial name="_StatusBadge" model="Model.Status" />
+    <span class="text-muted small">@Model.OrderDate.ToFrDate()</span>
+    <div class="ms-auto d-flex gap-2">
+        <a class="btn btn-sm btn-outline-primary" asp-action="Invoice" asp-route-id="@Model.OrderNumber">
+            <i class="bi bi-file-earmark-pdf"></i> Facture PDF
+        </a>
+        <form asp-action="ResendInvoice" asp-route-id="@Model.OrderNumber" method="post">
+            <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-envelope"></i> Recevoir par email</button>
+        </form>
+    </div>
+</div>
+
+<partial name="_OrderSummary" model="Model" />

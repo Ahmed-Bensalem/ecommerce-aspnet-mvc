@@ -1,0 +1,97 @@
+@model CatalogViewModel
+@{
+    ViewData["Title"] = "Produits";
+    var f = Model.Filter;
+    var sorts = new Dictionary<ProductSort, string>
+    {
+        [ProductSort.Popular] = "Popularité",
+        [ProductSort.Newest] = "Nouveautés",
+        [ProductSort.PriceAsc] = "Prix croissant",
+        [ProductSort.PriceDesc] = "Prix décroissant"
+    };
+}
+
+<div class="row g-4">
+    <aside class="col-lg-3">
+        <form method="get" class="panel">
+            <h2 class="h6 fw-bold mb-3">Filtres</h2>
+
+            <div class="mb-3">
+                <label class="form-label small" for="search">Recherche</label>
+                <input class="form-control" id="search" name="search" value="@f.Search" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label small" for="categoryId">Catégorie</label>
+                <select class="form-select" id="categoryId" name="categoryId">
+                    <option value="">Toutes</option>
+                    @foreach (var c in Model.Categories)
+                    {
+                        <option value="@c.Id" selected="@(f.CategoryId == c.Id)">@c.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label small">Prix (DT)</label>
+                <div class="input-group">
+                    <input class="form-control" type="number" min="0" step="any" name="minPrice" placeholder="Min" value="@f.MinPrice" />
+                    <input class="form-control" type="number" min="0" step="any" name="maxPrice" placeholder="Max" value="@f.MaxPrice" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label small" for="sort">Trier par</label>
+                <select class="form-select" id="sort" name="sort">
+                    @foreach (var (key, label) in sorts)
+                    {
+                        <option value="@key" selected="@(f.Sort == key)">@label</option>
+                    }
+                </select>
+            </div>
+
+            <button class="btn btn-primary w-100">Appliquer</button>
+            <a class="btn btn-link w-100 mt-1" asp-action="Index">Réinitialiser</a>
+        </form>
+    </aside>
+
+    <section class="col-lg-9">
+        <p class="text-muted small mb-3">@Model.Products.TotalCount produit(s)</p>
+
+        @if (Model.Products.Items.Count == 0)
+        {
+            <div class="panel text-center py-5">
+                <p class="mb-0">Aucun produit ne correspond à votre recherche.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row row-cols-2 row-cols-md-3 g-3">
+                @foreach (var p in Model.Products.Items)
+                {
+                    <div class="col"><partial name="_ProductCard" model="p" /></div>
+                }
+            </div>
+        }
+
+        @if (Model.Products.TotalPages > 1)
+        {
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item @(Model.Products.HasPrevious ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-all-route-data="f.ToRouteValues(Model.Products.PageIndex - 1)">‹</a>
+                    </li>
+                    @for (var i = 1; i <= Model.Products.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.Products.PageIndex ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-all-route-data="f.ToRouteValues(i)">@i</a>
+                        </li>
+                    }
+                    <li class="page-item @(Model.Products.HasNext ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-all-route-data="f.ToRouteValues(Model.Products.PageIndex + 1)">›</a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    </section>
+</div>

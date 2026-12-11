@@ -1,0 +1,35 @@
+@model Order
+@{
+    ViewData["Title"] = Model.OrderNumber;
+}
+
+<a class="small" asp-action="Index">← Commandes</a>
+<div class="d-flex flex-wrap align-items-center gap-3 my-3">
+    <h1 class="h4 mb-0 font-monospace">@Model.OrderNumber</h1>
+    <partial name="_StatusBadge" model="Model.Status" />
+    <span class="text-muted small">@Model.OrderDate.ToFrDate() · @Model.User?.FullName (@Model.User?.Email)</span>
+</div>
+
+<form asp-action="UpdateStatus" asp-route-id="@Model.Id" method="post" class="panel d-flex flex-wrap align-items-center gap-2 mb-4">
+    <label for="status" class="fw-semibold me-2">Changer le statut</label>
+    <select id="status" name="status" class="form-select w-auto">
+        @foreach (var s in Enum.GetValues<OrderStatus>())
+        {
+            <option value="@s" selected="@(Model.Status == s)">@s.DisplayName()</option>
+        }
+    </select>
+    <button class="btn btn-primary">Mettre à jour</button>
+</form>
+
+<div class="panel d-flex flex-wrap align-items-center gap-2 mb-4">
+    <span class="fw-semibold me-2">Facture</span>
+    <span class="small text-muted me-auto">
+        @(Model.InvoiceSentAt is DateTime sent ? $"Envoyée le {sent.ToFrDate()}" : "Pas encore envoyée")
+    </span>
+    <a class="btn btn-outline-primary" asp-action="Invoice" asp-route-id="@Model.Id"><i class="bi bi-file-earmark-pdf"></i> PDF</a>
+    <form asp-action="SendInvoice" asp-route-id="@Model.Id" method="post">
+        <button class="btn btn-outline-secondary"><i class="bi bi-envelope"></i> Envoyer au client</button>
+    </form>
+</div>
+
+<partial name="_OrderSummary" model="Model" />

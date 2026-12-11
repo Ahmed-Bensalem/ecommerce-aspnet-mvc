@@ -1,0 +1,50 @@
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Accueil";
+    var icons = new Dictionary<string, string>
+    {
+        ["Informatique"] = "laptop", ["Téléphonie"] = "phone", ["Électroménager"] = "plug",
+        ["Mode"] = "handbag", ["Sport"] = "bicycle", ["Maison"] = "house"
+    };
+}
+
+<section class="hero p-4 p-md-5 mb-5">
+    <h1 class="fw-bold">Tout ce qu'il vous faut, livré chez vous.</h1>
+    <p class="lead mb-4">Livraison gratuite dès 200 DT.</p>
+    <a class="btn btn-light btn-lg" asp-controller="Products" asp-action="Index">Voir les produits</a>
+</section>
+
+<h2 class="h4 mb-3">Catégories</h2>
+<div class="row row-cols-3 row-cols-md-6 g-3 mb-5">
+    @foreach (var c in Model.Categories)
+    {
+        <div class="col">
+            <a class="category-tile" asp-controller="Products" asp-action="Index" asp-route-categoryId="@c.Id">
+                <i class="bi bi-@(icons.GetValueOrDefault(c.Name, "tag")) fs-3 d-block mb-1"></i>
+                <small>@c.Name</small>
+            </a>
+        </div>
+    }
+</div>
+
+<div class="d-flex justify-content-between align-items-baseline mb-3">
+    <h2 class="h4 mb-0">Les plus vendus</h2>
+    <a asp-controller="Products" asp-action="Index" asp-route-sort="Popular">Tout voir</a>
+</div>
+<div class="row row-cols-2 row-cols-md-4 g-3 mb-5">
+    @foreach (var p in Model.Popular)
+    {
+        <div class="col"><partial name="_ProductCard" model="p" /></div>
+    }
+</div>
+
+<div class="d-flex justify-content-between align-items-baseline mb-3">
+    <h2 class="h4 mb-0">Nouveautés</h2>
+    <a asp-controller="Products" asp-action="Index" asp-route-sort="Newest">Tout voir</a>
+</div>
+<div class="row row-cols-2 row-cols-md-4 g-3">
+    @foreach (var p in Model.Newest)
+    {
+        <div class="col"><partial name="_ProductCard" model="p" /></div>
+    }
+</div>

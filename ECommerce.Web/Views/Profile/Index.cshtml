@@ -1,0 +1,92 @@
+@model ProfilePageViewModel
+@{
+    ViewData["Title"] = "Mon profil";
+}
+
+<h1 class="h3 mb-4">Mon profil</h1>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <form asp-action="Index" method="post" class="panel">
+            <h2 class="h6 fw-bold mb-3">Mes informations</h2>
+            <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Profile.FirstName" class="form-label"></label>
+                    <input asp-for="Profile.FirstName" class="form-control" />
+                    <span asp-validation-for="Profile.FirstName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Profile.LastName" class="form-label"></label>
+                    <input asp-for="Profile.LastName" class="form-control" />
+                    <span asp-validation-for="Profile.LastName" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Email</label>
+                    <input class="form-control" value="@Model.Profile.Email" disabled />
+                </div>
+                <div class="col-12">
+                    <label asp-for="Profile.PhoneNumber" class="form-label"></label>
+                    <input asp-for="Profile.PhoneNumber" class="form-control" />
+                    <span asp-validation-for="Profile.PhoneNumber" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Profile.Address" class="form-label"></label>
+                    <input asp-for="Profile.Address" class="form-control" />
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="Profile.City" class="form-label"></label>
+                    <input asp-for="Profile.City" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Profile.PostalCode" class="form-label"></label>
+                    <input asp-for="Profile.PostalCode" class="form-control" />
+                </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <a asp-action="Password" class="small">Changer le mot de passe</a>
+                <button class="btn btn-primary">Enregistrer</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="panel p-0">
+            <h2 class="h6 fw-bold p-3 mb-0">Mes commandes</h2>
+            @if (Model.Orders.Count == 0)
+            {
+                <p class="px-3 pb-3 text-muted mb-0">Aucune commande pour l'instant.</p>
+            }
+            else
+            {
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-3">N°</th>
+                            <th>Date</th>
+                            <th>Articles</th>
+                            <th>Statut</th>
+                            <th class="text-end pe-3">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var o in Model.Orders)
+                        {
+                            <tr>
+                                <td class="ps-3 text-nowrap"><a class="font-monospace small" asp-action="Order" asp-route-id="@o.OrderNumber">@o.OrderNumber</a></td>
+                                <td class="small">@o.OrderDate.ToFrDate()</td>
+                                <td>@o.Items.Sum(i => i.Quantity)</td>
+                                <td><partial name="_StatusBadge" model="o.Status" /></td>
+                                <td class="text-end text-nowrap pe-3">@o.Total.ToDt()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

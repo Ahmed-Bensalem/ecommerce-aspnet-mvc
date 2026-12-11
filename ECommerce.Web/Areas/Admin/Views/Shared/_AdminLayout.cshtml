@@ -1,0 +1,24 @@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string c) => current == c ? "active" : "";
+}
+
+<div class="row g-4">
+    <aside class="col-lg-3 col-xl-2">
+        <div class="small text-muted text-uppercase fw-semibold mb-2">Administration</div>
+        <nav class="nav nav-pills flex-lg-column gap-1">
+            <a class="nav-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-speedometer2"></i> Tableau de bord</a>
+            <a class="nav-link @Active("Products")" asp-area="Admin" asp-controller="Products" asp-action="Index"><i class="bi bi-box-seam"></i> Produits</a>
+            <a class="nav-link @Active("Categories")" asp-area="Admin" asp-controller="Categories" asp-action="Index"><i class="bi bi-tags"></i> Catégories</a>
+            <a class="nav-link @Active("Orders")" asp-area="Admin" asp-controller="Orders" asp-action="Index"><i class="bi bi-receipt"></i> Commandes</a>
+        </nav>
+    </aside>
+    <div class="col-lg-9 col-xl-10">
+        @RenderBody()
+    </div>
+</div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

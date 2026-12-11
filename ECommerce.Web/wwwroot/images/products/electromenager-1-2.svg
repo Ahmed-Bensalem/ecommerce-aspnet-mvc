@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="Segoe UI, Arial, sans-serif">
+<defs><linearGradient id="g" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="hsl(18,70%,58%)"/><stop offset="1" stop-color="hsl(338,65%,45%)"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/><circle cx="150" cy="120" r="170" fill="#fff" opacity=".12"/><rect x="520" y="380" width="320" height="320" rx="60" fill="#fff" opacity=".09" transform="rotate(20 680 540)"/>
+<text x="400" y="220" font-size="22" letter-spacing="4" text-anchor="middle" fill="#fff" opacity=".8">ÉLECTROMÉNAGER</text>
+<text x="400" y="290" font-size="48" font-weight="700" text-anchor="middle" fill="#fff">Machine à</text><text x="400" y="348" font-size="48" font-weight="700" text-anchor="middle" fill="#fff">café Delonghi</text>
+<text x="400" y="560" font-size="18" text-anchor="middle" fill="#fff" opacity=".6">Vue 2 / 3</text>
+</svg>

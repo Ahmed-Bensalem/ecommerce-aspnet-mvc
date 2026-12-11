@@ -1,0 +1,70 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Tableau de bord";
+    var stats = new[]
+    {
+        ("Chiffre d'affaires", Model.Revenue.ToDt()),
+        ("Commandes", Model.OrderCount.ToString()),
+        ("Produits", Model.ProductCount.ToString()),
+        ("Utilisateurs", Model.CustomerCount.ToString())
+    };
+}
+
+<h1 class="h4 mb-4">Tableau de bord</h1>
+
+<div class="row row-cols-2 row-cols-xl-4 g-3 mb-4">
+    @foreach (var (label, value) in stats)
+    {
+        <div class="col">
+            <div class="panel">
+                <div class="small text-muted">@label</div>
+                <div class="stat">@value</div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="panel p-0">
+            <h2 class="h6 fw-bold p-3 mb-0">Dernières commandes</h2>
+            <table class="table align-middle mb-0">
+                <tbody>
+                    @foreach (var o in Model.LatestOrders)
+                    {
+                        <tr>
+                            <td class="ps-3"><a class="font-monospace small" asp-controller="Orders" asp-action="Details" asp-route-id="@o.Id">@o.OrderNumber</a></td>
+                            <td class="small">@o.User?.FullName</td>
+                            <td><partial name="_StatusBadge" model="o.Status" /></td>
+                            <td class="text-end text-nowrap pe-3">@o.Total.ToDt()</td>
+                        </tr>
+                    }
+                    @if (Model.LatestOrders.Count == 0)
+                    {
+                        <tr><td class="ps-3 text-muted">Aucune commande.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="panel p-0">
+            <h2 class="h6 fw-bold p-3 mb-0">Stock faible</h2>
+            <table class="table align-middle mb-0">
+                <tbody>
+                    @foreach (var p in Model.LowStock)
+                    {
+                        <tr>
+                            <td class="ps-3"><a asp-controller="Products" asp-action="Edit" asp-route-id="@p.Id">@p.Name</a></td>
+                            <td class="text-end pe-3"><span class="badge @(p.Stock == 0 ? "text-bg-danger" : "text-bg-warning")">@p.Stock</span></td>
+                        </tr>
+                    }
+                    @if (Model.LowStock.Count == 0)
+                    {
+                        <tr><td class="ps-3 text-muted">Rien à signaler.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

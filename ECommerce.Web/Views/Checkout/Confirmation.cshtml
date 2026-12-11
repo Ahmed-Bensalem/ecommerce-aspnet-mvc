@@ -1,0 +1,22 @@
+@model Order
+@{
+    ViewData["Title"] = "Commande confirmée";
+}
+
+<div class="panel text-center py-4 mb-4">
+    <i class="bi bi-check-circle-fill text-success display-5"></i>
+    <h1 class="h3 mt-2">Merci pour votre commande !</h1>
+    <p class="mb-1">Numéro de commande</p>
+    <p class="fs-4 fw-bold font-monospace">@Model.OrderNumber</p>
+    <p class="text-muted small">La facture vous est envoyée à <b>@Model.User?.Email</b>.</p>
+    <a class="btn btn-sm btn-outline-primary" asp-controller="Profile" asp-action="Invoice" asp-route-id="@Model.OrderNumber">
+        <i class="bi bi-file-earmark-pdf"></i> Télécharger la facture
+    </a>
+</div>
+
+<partial name="_OrderSummary" model="Model" />
+
+<div class="text-center mt-4">
+    <a class="btn btn-primary" asp-controller="Products" asp-action="Index">Continuer mes achats</a>
+    <a class="btn btn-outline-secondary" asp-controller="Profile" asp-action="Index">Mes commandes</a>
+</div>

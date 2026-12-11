@@ -1,0 +1,59 @@
+@model ProductDetailsViewModel
+@{
+    var p = Model.Product;
+    ViewData["Title"] = p.Name;
+    var images = p.Images.OrderByDescending(i => i.IsMain).ToList();
+}
+
+<nav class="small mb-3">
+    <a asp-action="Index">Produits</a> /
+    <a asp-action="Index" asp-route-categoryId="@p.CategoryId">@p.Category!.Name</a>
+</nav>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-6">
+        <img id="gallery-main" class="gallery-main mb-2" src="@p.MainImageUrl" alt="@p.Name" />
+        @if (images.Count > 1)
+        {
+            <div class="d-flex gap-2">
+                @foreach (var img in images)
+                {
+                    <img class="gallery-thumb @(img.IsMain ? "active" : "")" src="@img.Url" alt="" />
+                }
+            </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <h1 class="h3 fw-bold">@p.Name</h1>
+        <p class="fs-3 price mb-3">@p.Price.ToDt()</p>
+
+        @if (p.Stock > 0)
+        {
+            <p class="text-success small"><i class="bi bi-check-circle"></i> En stock (@p.Stock)</p>
+            <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex gap-2 mb-4">
+                <input type="hidden" name="productId" value="@p.Id" />
+                <input class="form-control qty-input" type="number" name="quantity" value="1" min="1" max="@p.Stock" />
+                <button class="btn btn-primary"><i class="bi bi-cart-plus"></i> Ajouter au panier</button>
+            </form>
+        }
+        else
+        {
+            <p class="text-danger">Épuisé pour le moment.</p>
+        }
+
+        <h2 class="h6 fw-bold">Description</h2>
+        <p class="text-muted">@p.Description</p>
+    </div>
+</div>
+
+@if (Model.Related.Count > 0)
+{
+    <h2 class="h5 mb-3">Dans la même catégorie</h2>
+    <div class="row row-cols-2 row-cols-md-4 g-3">
+        @foreach (var r in Model.Related)
+        {
+            <div class="col"><partial name="_ProductCard" model="r" /></div>
+        }
+    </div>
+}

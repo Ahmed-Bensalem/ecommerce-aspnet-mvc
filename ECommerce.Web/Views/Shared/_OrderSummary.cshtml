@@ -1,0 +1,57 @@
+@model Order
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="panel p-0">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-3">Produit</th>
+                        <th>Prix</th>
+                        <th>Qté</th>
+                        <th class="text-end pe-3">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td class="ps-3">
+                                @if (item.ProductId != null)
+                                {
+                                    <a asp-area="" asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId">@item.ProductName</a>
+                                }
+                                else
+                                {
+                                    @item.ProductName
+                                }
+                            </td>
+                            <td class="text-nowrap">@item.UnitPrice.ToDt()</td>
+                            <td>@item.Quantity</td>
+                            <td class="text-end text-nowrap pe-3">@item.LineTotal.ToDt()</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr><td colspan="3" class="text-end ps-3">Sous-total</td><td class="text-end text-nowrap pe-3">@Model.Subtotal.ToDt()</td></tr>
+                    <tr><td colspan="3" class="text-end ps-3">Livraison</td><td class="text-end text-nowrap pe-3">@(Model.ShippingCost == 0 ? "Gratuite" : Model.ShippingCost.ToDt())</td></tr>
+                    <tr class="fw-bold"><td colspan="3" class="text-end ps-3 border-0">Total</td><td class="text-end text-nowrap pe-3 border-0 price">@Model.Total.ToDt()</td></tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="panel mb-3">
+            <h2 class="h6 fw-bold">Livraison</h2>
+            <p class="mb-0 small">
+                @Model.ShippingFullName<br />
+                @Model.ShippingAddress<br />
+                @Model.ShippingPostalCode @Model.ShippingCity<br />
+                @Model.ShippingPhone
+            </p>
+        </div>
+        <div class="panel">
+            <h2 class="h6 fw-bold">Paiement</h2>
+            <p class="mb-0 small">@Model.PaymentMethod.DisplayName()</p>
+        </div>
+    </div>
+</div>
